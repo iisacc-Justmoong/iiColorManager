@@ -28,7 +28,7 @@
       "document_id": "urn:iisacc:document:eafd8271278a7ec3cae1cf6e218bddc026a76e69f2797420bf9470cc4b87b74f",
       "source": "docs/ColorModes.md",
       "agent_json": "docs/ColorModes.agent.json",
-      "source_sha256": "114ed5c47f4a29590c10bd9eeb4774e34283a9733f1303411b13984d71ddb117",
+      "source_sha256": "84d601be75f58a2ec14d57ec81c5a150c9b6813dac8960569b4e6b2b484e030c",
       "role": "guide"
     },
     {
@@ -49,14 +49,14 @@
       "document_id": "urn:iisacc:document:89ddb791f135b6d71f2a3c47e2ec27345c902a85a6e859947f5209206378bfea",
       "source": "docs/PhotoshopEvidence.md",
       "agent_json": "docs/PhotoshopEvidence.agent.json",
-      "source_sha256": "4d56d1a1249e27744bcc181c109d6be029e240e87e2fdbefb04bc832b430e71e",
+      "source_sha256": "e776dff65dddecce6c9e2c36c505d24ef83a42b1f4d980996e4c3be71bc660da",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:ffcc024b8fdfa10372c249965a754456174c93876dcad567b27587aaa7132399",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "a24cac7a4b76a7d727c0156a978dbb4b280d4951381080bedf490a4f8717712c",
+      "source_sha256": "e7d5eff5c8316d504d20a79dd642264bdc9d0767adc4cb5083d7fa5b4639bf2c",
       "role": "overview"
     },
     {

@@ -5,14 +5,12 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-| Document | Agent JSON |
-| --- | --- |
-| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |
-| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |
-| [`docs/ColorModes.md`](ColorModes.md) | [JSON](ColorModes.agent.json) |
-| [`docs/ColorValues.md`](ColorValues.md) | [JSON](ColorValues.agent.json) |
-| [`docs/Performance.md`](Performance.md) | [JSON](Performance.agent.json) |
-| [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md) | [JSON](PhotoshopEvidence.agent.json) |
-| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |
-| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)
+- Document: [`docs/ColorModes.md`](ColorModes.md); Agent JSON: [JSON](ColorModes.agent.json)
+- Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)
+- Document: [`docs/Performance.md`](Performance.md); Agent JSON: [JSON](Performance.agent.json)
+- Document: [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md); Agent JSON: [JSON](PhotoshopEvidence.agent.json)
+- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)
+- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
 <!-- workspace-docs:document-map:end -->

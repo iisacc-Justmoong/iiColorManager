@@ -8,11 +8,9 @@ The provided screenshot establishes the nine mode names and their order.
 The following recovered native interface declarations establish the observed
 interaction structure:
 
-| Local reference | Observed contract |
-| --- | --- |
-| `recovered/interface/Required/drover_layouts/color_panel.eve` | Foreground/background swatches, optional Gray/RGB/HSB/CMYK/Lab rows, a saturation/brightness color square, and a hue core slider |
-| `recovered/interface/Required/layouts/Color/Panels/color-1590.exv` | Cube cross-section/core, gray/RGB/HSB/CMYK/Lab slider groups, hexadecimal input, `TColorWheel`, web-safe alerts and nearest-web swatch |
-| `recovered/interface/Required/drover_layouts/dialogs/color_picker_dialog.eve` | New/current swatches, recent colors, numeric HSB/RGB/Lab/CMYK, accept and cancel |
+- Local reference: `recovered/interface/Required/drover_layouts/color_panel.eve`; Observed contract: Foreground/background swatches, optional Gray/RGB/HSB/CMYK/Lab rows, a saturation/brightness color square, and a hue core slider
+- Local reference: `recovered/interface/Required/layouts/Color/Panels/color-1590.exv`; Observed contract: Cube cross-section/core, gray/RGB/HSB/CMYK/Lab slider groups, hexadecimal input, `TColorWheel`, web-safe alerts and nearest-web swatch
+- Local reference: `recovered/interface/Required/drover_layouts/dialogs/color_picker_dialog.eve`; Observed contract: New/current swatches, recent colors, numeric HSB/RGB/Lab/CMYK, accept and cancel
 
 The UI files name native host controls and parameter identifiers. They do not
 recover the native color-transform engine or the active ICC profiles. The SDK
