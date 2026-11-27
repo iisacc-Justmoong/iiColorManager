@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "e7d5eff5c8316d504d20a79dd642264bdc9d0767adc4cb5083d7fa5b4639bf2c",
-    "bytes": 1075,
-    "line_count": 16,
+    "sha256": "73f84413226e966fdc64267aa9892b9edb559199891c95c46657767b11dab2f8",
+    "bytes": 1199,
+    "line_count": 20,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -79,17 +79,17 @@
       "id": "b000008",
       "start_line": 8,
       "end_line": 15,
-      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)\n- Document: [`docs/ColorModes.md`](ColorModes.md); Agent JSON: [JSON](ColorModes.agent.json)\n- Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)\n- Document: [`docs/Performance.md`](Performance.md); Agent JSON: [JSON](Performance.agent.json)\n- Document: [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md); Agent JSON: [JSON](PhotoshopEvidence.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/ColorModes.md`](ColorModes.md); Agent JSON: [JSON](ColorModes.agent.json)\n- Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)\n- Document: [`docs/Performance.md`](Performance.md); Agent JSON: [JSON](Performance.agent.json)\n- Document: [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md); Agent JSON: [JSON](PhotoshopEvidence.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "kind": "list",
       "items": [
         {
           "marker": "-",
-          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
           "checked": null
         },
         {
@@ -130,6 +130,43 @@
       "start_line": 16,
       "end_line": 16,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "heading",
+      "start_line": 18,
+      "end_line": 18,
+      "raw": "## 색상 관리 계약\n",
+      "level": 2,
+      "title": "색상 관리 계약"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "list",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "- [문서 색상 관리](ColorManagement.md)와 [에이전트 문서](ColorManagement.agent.json)\n",
+      "items": [
+        {
+          "marker": "-",
+          "checked": null,
+          "text": "[문서 색상 관리](ColorManagement.md)와 [에이전트 문서](ColorManagement.agent.json)"
+        }
+      ]
     }
   ],
   "outline": [
@@ -148,6 +185,14 @@
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
       "start_line": 4
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "색상 관리 계약",
+      "anchor": "색상-관리-계약",
+      "start_line": 18
     }
   ],
   "indexes": {
@@ -164,7 +209,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/AGENT.agent.json",
+        "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
         "line": 8
       },
@@ -178,7 +223,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/README.agent.json",
+        "target": "Entrypoints/README.agent.json",
         "kind": "relative",
         "line": 9
       },
@@ -265,13 +310,27 @@
         "target": "documentation-structure.agent.json",
         "kind": "relative",
         "line": 15
+      },
+      {
+        "block_id": "b000013",
+        "line": 20,
+        "label": "문서 색상 관리",
+        "target": "ColorManagement.md",
+        "kind": "relative"
+      },
+      {
+        "block_id": "b000013",
+        "line": 20,
+        "label": "에이전트 문서",
+        "target": "ColorManagement.agent.json",
+        "kind": "relative"
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "1.0.0",
+    "generator": "manual-projection",
+    "version": "1",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

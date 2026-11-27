@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "9e0cc8bed6dceb246c78009e034cd4024567bbbbb99ba1c290f0d7a6a8b733f8",
-    "bytes": 3561,
-    "line_count": 80,
+    "sha256": "797dd32d90ca9d9b998d7d376d6955048c3b057c40842148170eee93f84472b9",
+    "bytes": 4511,
+    "line_count": 96,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -316,6 +316,50 @@
       "start_line": 80,
       "end_line": 80,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000038",
+      "kind": "blank",
+      "start_line": 81,
+      "end_line": 81,
+      "raw": "\n"
+    },
+    {
+      "id": "b000039",
+      "kind": "heading",
+      "start_line": 82,
+      "end_line": 82,
+      "raw": "## ICC and document color management\n",
+      "level": 2,
+      "title": "ICC and document color management"
+    },
+    {
+      "id": "b000040",
+      "kind": "blank",
+      "start_line": 83,
+      "end_line": 83,
+      "raw": "\n"
+    },
+    {
+      "id": "b000041",
+      "kind": "paragraph",
+      "start_line": 84,
+      "end_line": 89,
+      "raw": "The full target includes ICC profile parsing, a caller-owned profile catalog,\nprofile assignment, document color-mode conversion, ICC transforms, soft\nproofing, and gamut warning masks. Bitmap, grayscale, indexed, RGB, CMYK, Lab,\nduotone, and multichannel data are supported through the documented contracts.\nDuotone and multichannel rendering accept explicit ICC profiles or approximate\ncaller-supplied ink colors and curves. No system profiles are discovered.\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "blank",
+      "start_line": 90,
+      "end_line": 90,
+      "raw": "\n"
+    },
+    {
+      "id": "b000043",
+      "kind": "paragraph",
+      "start_line": 91,
+      "end_line": 96,
+      "raw": "Little CMS 2 is required for the full target. The optional CPython API is built\nby default and can be disabled with `IICOLORMANAGER_BUILD_PYTHON=OFF`. The\nheader-only Values component remains independent. The standard host build uses\n`iisdk-builder build --mode library --project . --platform host`; see the\n[color management contract](docs/ColorManagement.md) for sample formats,\nPython requests, installation, ink approximation, and limitations.\n"
     }
   ],
   "outline": [
@@ -350,6 +394,14 @@
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
       "start_line": 74
+    },
+    {
+      "block_id": "b000039",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "ICC and document color management",
+      "anchor": "icc-and-document-color-management",
+      "start_line": 82
     }
   ],
   "indexes": {
@@ -432,13 +484,20 @@
         "target": "docs/agent-index.json",
         "kind": "relative",
         "line": 79
+      },
+      {
+        "block_id": "b000043",
+        "line": 95,
+        "label": "color management contract",
+        "target": "docs/ColorManagement.md",
+        "kind": "relative"
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "1.0.0",
+    "generator": "manual-projection",
+    "version": "1",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

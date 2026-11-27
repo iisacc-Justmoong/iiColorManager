@@ -78,3 +78,19 @@ and verify a staged installed consumer after changing source/header paths.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+## ICC and document color management
+
+The full target includes ICC profile parsing, a caller-owned profile catalog,
+profile assignment, document color-mode conversion, ICC transforms, soft
+proofing, and gamut warning masks. Bitmap, grayscale, indexed, RGB, CMYK, Lab,
+duotone, and multichannel data are supported through the documented contracts.
+Duotone and multichannel rendering accept explicit ICC profiles or approximate
+caller-supplied ink colors and curves. No system profiles are discovered.
+
+Little CMS 2 is required for the full target. The optional CPython API is built
+by default and can be disabled with `IICOLORMANAGER_BUILD_PYTHON=OFF`. The
+header-only Values component remains independent. The standard host build uses
+`iisdk-builder build --mode library --project . --platform host`; see the
+[color management contract](docs/ColorManagement.md) for sample formats,
+Python requests, installation, ink approximation, and limitations.

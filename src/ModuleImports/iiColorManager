@@ -4,6 +4,7 @@
 
 #if defined(IISDK_IMPORT_IICOLORMANAGER_FULL)
 #include <iiColorManager/ColorManager.h>
+#include <iiColorManager/ColorManagement.h>
 #include <iiColorManager/Export.h>
 #endif
 

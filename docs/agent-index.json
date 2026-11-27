@@ -13,15 +13,15 @@
     {
       "document_id": "urn:iisacc:document:e576a11d26e5f3549acbc9290f32769f93b16d9b9929613fc39b24f2ca6f26aa",
       "source": "AGENT.md",
-      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
       "source_sha256": "ac1e3b89e74028dfd857f3affa811702332e0f5a24cede89d68b0237f98030b2",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:4f40a153ca94b7ee14ca739671f26ecf9dfff5fb1a7650cd53f97d960ca4c974",
       "source": "README.md",
-      "agent_json": "docs/entrypoints/README.agent.json",
-      "source_sha256": "9e0cc8bed6dceb246c78009e034cd4024567bbbbb99ba1c290f0d7a6a8b733f8",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "797dd32d90ca9d9b998d7d376d6955048c3b057c40842148170eee93f84472b9",
       "role": "overview"
     },
     {
@@ -56,7 +56,7 @@
       "document_id": "urn:iisacc:document:ffcc024b8fdfa10372c249965a754456174c93876dcad567b27587aaa7132399",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "e7d5eff5c8316d504d20a79dd642264bdc9d0767adc4cb5083d7fa5b4639bf2c",
+      "source_sha256": "73f84413226e966fdc64267aa9892b9edb559199891c95c46657767b11dab2f8",
       "role": "overview"
     },
     {
@@ -70,7 +70,14 @@
       "document_id": "urn:iisacc:document:47ac4c133ac904c8440a78356d7e3c1174aa08dc7caadc45656d0fca1860044f",
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
-      "source_sha256": "d1acaad61474169aa1c84903a821eafe80296e36428d170d8f8be7a9a196f73f",
+      "source_sha256": "61ec22de377e71afd2df7cf86964a5a87431f7e5f1fb8547b7006daea735f25b",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:902d6bca9e821daa1a05dc6952eaddd17d3b7d52e1c911f29182aff8af2e4e81",
+      "source": "docs/ColorManagement.md",
+      "agent_json": "docs/ColorManagement.agent.json",
+      "source_sha256": "fa2f3b6630950fe2d2ce1a6c4c3f933bd41c67f6192131c0a91e459b3f70471a",
       "role": "guide"
     }
   ],
@@ -82,8 +89,8 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "1.0.0",
+    "generator": "manual-projection",
+    "version": "1",
     "profile": "lossless-blocks-v1",
     "derived": true
   }
