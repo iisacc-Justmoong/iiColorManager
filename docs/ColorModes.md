@@ -7,17 +7,15 @@ range. Standalone conversion helpers normalize non-finite inputs to their lower
 bound. Parsing accepts CSS RGB/RGBA shorthand and full hexadecimal notation;
 eight-digit strings are RRGGBBAA. Six-digit edits preserve the current alpha.
 
-| Mode | Main interaction | Numeric channels |
-| --- | --- | --- |
-| Hue Cube | x = saturation, y = inverted brightness; hue rail | H 0–360°, S/B 0–100% |
-| Brightness Cube | x = hue, y = inverted saturation; brightness rail | H 0–360°, S/B 0–100% |
-| Color Wheel | angle = hue, radius = saturation; brightness rail | H 0–360°, S/B 0–100% |
-| Grayscale Slider | neutral black ink, 0% white / 100% black | K 0–100% |
-| RGB Sliders | encoded sRGB components | R/G/B 0–255 |
-| HSB Sliders | hue, saturation, brightness | H 0–360°, S/B 0–100% |
-| CMYK Sliders | generic black separation | C/M/Y/K 0–100% |
-| Lab Sliders | D50 CIELAB, with sRGB gamut indication | L 0–100, a/b −128–127 |
-| Web Color Sliders | nearest 6×6×6 web-safe cube on explicit edit | R/G/B 0–255, step 51 |
+- Mode: Hue Cube; Main interaction: x = saturation, y = inverted brightness; hue rail; Numeric channels: H 0–360°, S/B 0–100%
+- Mode: Brightness Cube; Main interaction: x = hue, y = inverted saturation; brightness rail; Numeric channels: H 0–360°, S/B 0–100%
+- Mode: Color Wheel; Main interaction: angle = hue, radius = saturation; brightness rail; Numeric channels: H 0–360°, S/B 0–100%
+- Mode: Grayscale Slider; Main interaction: neutral black ink, 0% white / 100% black; Numeric channels: K 0–100%
+- Mode: RGB Sliders; Main interaction: encoded sRGB components; Numeric channels: R/G/B 0–255
+- Mode: HSB Sliders; Main interaction: hue, saturation, brightness; Numeric channels: H 0–360°, S/B 0–100%
+- Mode: CMYK Sliders; Main interaction: generic black separation; Numeric channels: C/M/Y/K 0–100%
+- Mode: Lab Sliders; Main interaction: D50 CIELAB, with sRGB gamut indication; Numeric channels: L 0–100, a/b −128–127
+- Mode: Web Color Sliders; Main interaction: nearest 6×6×6 web-safe cube on explicit edit; Numeric channels: R/G/B 0–255, step 51
 
 Alpha is available independently in every mode. Displaying another mode never
 quantizes, converts, or otherwise edits the canonical color. A web-safe edit

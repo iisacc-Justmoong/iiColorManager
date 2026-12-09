@@ -36,6 +36,11 @@ foreach(_kind values picker)
         "-DCMAKE_OSX_DEPLOYMENT_TARGET=${DEPLOYMENT_TARGET}")
     run("${CMAKE_COMMAND}" --build "${_build}" --config "${BUILD_CONFIG}" --parallel 2)
     run("${CTEST_COMMAND}" --test-dir "${_build}" --build-config "${BUILD_CONFIG}" --output-on-failure)
+    if(_kind STREQUAL "picker" AND PYTHON_ENABLED)
+        run("${CMAKE_COMMAND}" -E env "PYTHONPATH=${_relocated}/${INSTALL_LIBDIR}/iiColorManager/python"
+            "PYTHONDONTWRITEBYTECODE=1" "IICOLORMANAGER_TEST_PROFILE_GENERATOR=${PROFILE_GENERATOR}"
+            "${PYTHON_EXECUTABLE}" "${SOURCE_ROOT}/tests/ColorManagementPythonTest.py")
+    endif()
 endforeach()
 
 # Only remove this run's uniquely named consumer staging tree.

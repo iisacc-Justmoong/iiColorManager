@@ -14,21 +14,21 @@
       "document_id": "urn:iisacc:document:e576a11d26e5f3549acbc9290f32769f93b16d9b9929613fc39b24f2ca6f26aa",
       "source": "AGENT.md",
       "agent_json": "docs/entrypoints/AGENT.agent.json",
-      "source_sha256": "e3715cf7383c8cce69520cac12e76d8e5cd915e027cbb76af4a8e49fd7e53b99",
+      "source_sha256": "a54742132a12a3d3a1e56a3a4d8b6e1c481e0fa0fb882e42362b4f4263fd8d0f",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:4f40a153ca94b7ee14ca739671f26ecf9dfff5fb1a7650cd53f97d960ca4c974",
       "source": "README.md",
       "agent_json": "docs/entrypoints/README.agent.json",
-      "source_sha256": "62e325f2136c78cdeabdf2fc802cda55b75561657e8dbbda97f3180c621d0205",
+      "source_sha256": "c629d175219a0f8cc0cdd25a95a9dd1422a69beff9a6848c0d1bfcbbbae7373c",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:eafd8271278a7ec3cae1cf6e218bddc026a76e69f2797420bf9470cc4b87b74f",
       "source": "docs/ColorModes.md",
       "agent_json": "docs/ColorModes.agent.json",
-      "source_sha256": "114ed5c47f4a29590c10bd9eeb4774e34283a9733f1303411b13984d71ddb117",
+      "source_sha256": "84d601be75f58a2ec14d57ec81c5a150c9b6813dac8960569b4e6b2b484e030c",
       "role": "guide"
     },
     {
@@ -36,13 +36,6 @@
       "source": "docs/ColorValues.md",
       "agent_json": "docs/ColorValues.agent.json",
       "source_sha256": "b55b7fdfc5397959a75ae6d658d3f0dc2cd227666a5979fd23bcace3e7199fc5",
-      "role": "guide"
-    },
-    {
-      "document_id": "urn:iisacc:document:dcb28966086195f1fe4d8241fefcc69959d4eb3f5024639a6053851dda08170a",
-      "source": "docs/License.md",
-      "agent_json": "docs/License.agent.json",
-      "source_sha256": "8abd9ae34b33e8aa57e6a613a160da855f06b210ef956a9d5e169ab3c35e89fb",
       "role": "guide"
     },
     {
@@ -56,14 +49,14 @@
       "document_id": "urn:iisacc:document:89ddb791f135b6d71f2a3c47e2ec27345c902a85a6e859947f5209206378bfea",
       "source": "docs/PhotoshopEvidence.md",
       "agent_json": "docs/PhotoshopEvidence.agent.json",
-      "source_sha256": "4d56d1a1249e27744bcc181c109d6be029e240e87e2fdbefb04bc832b430e71e",
+      "source_sha256": "e776dff65dddecce6c9e2c36c505d24ef83a42b1f4d980996e4c3be71bc660da",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:ffcc024b8fdfa10372c249965a754456174c93876dcad567b27587aaa7132399",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "6e8cdecbf271e76f481af432f4df054a844811b0585215ba10462a6bb14ad6f0",
+      "source_sha256": "7fa0785cae31b62bda13077caa9b0ac9f92c2308cbfce663247fb7f0d9303b5a",
       "role": "overview"
     },
     {
@@ -77,7 +70,21 @@
       "document_id": "urn:iisacc:document:47ac4c133ac904c8440a78356d7e3c1174aa08dc7caadc45656d0fca1860044f",
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
-      "source_sha256": "d1acaad61474169aa1c84903a821eafe80296e36428d170d8f8be7a9a196f73f",
+      "source_sha256": "61ec22de377e71afd2df7cf86964a5a87431f7e5f1fb8547b7006daea735f25b",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:902d6bca9e821daa1a05dc6952eaddd17d3b7d52e1c911f29182aff8af2e4e81",
+      "source": "docs/ColorManagement.md",
+      "agent_json": "docs/ColorManagement.agent.json",
+      "source_sha256": "fa2f3b6630950fe2d2ce1a6c4c3f933bd41c67f6192131c0a91e459b3f70471a",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:dcb28966086195f1fe4d8241fefcc69959d4eb3f5024639a6053851dda08170a",
+      "source": "docs/License.md",
+      "agent_json": "docs/License.agent.json",
+      "source_sha256": "38050daa870342f113bdf1c6a8a858df00f2803bb115669ee63655efe917a10a",
       "role": "guide"
     }
   ],
@@ -89,7 +96,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

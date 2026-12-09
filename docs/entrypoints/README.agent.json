@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "62e325f2136c78cdeabdf2fc802cda55b75561657e8dbbda97f3180c621d0205",
-    "bytes": 3918,
-    "line_count": 89,
+    "sha256": "c629d175219a0f8cc0cdd25a95a9dd1422a69beff9a6848c0d1bfcbbbae7373c",
+    "bytes": 4875,
+    "line_count": 106,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -77,39 +77,46 @@
       "id": "b000008",
       "kind": "blank",
       "start_line": 12,
-      "end_line": 13,
-      "raw": "\n\n"
+      "end_line": 12,
+      "raw": "\n"
     },
     {
       "id": "b000009",
+      "kind": "blank",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "\n"
+    },
+    {
+      "id": "b000010",
       "kind": "paragraph",
       "start_line": 14,
       "end_line": 16,
       "raw": "Native C++23 color conversion and color-picker state for iiSDK applications.\nThe exported `iiColorManager::iiColorManager` CMake target has no Qt, platform UI,\nAdobe runtime, interpreter, or other SDK dependency.\n"
     },
     {
-      "id": "b000010",
+      "id": "b000011",
       "kind": "blank",
       "start_line": 17,
       "end_line": 17,
       "raw": "\n"
     },
     {
-      "id": "b000011",
+      "id": "b000012",
       "kind": "paragraph",
       "start_line": 18,
       "end_line": 23,
       "raw": "The nine presentation modes are **Hue Cube**, **Brightness Cube**, **Color Wheel**,\n**Grayscale Slider**, **RGB Sliders**, **HSB Sliders**, **CMYK Sliders**, **Lab\nSliders**, and **Web Color Sliders**. Mode changes preserve the exact selected\ncolor, alpha, and cancel snapshot. The same state supplies numeric channels,\ndynamic channel ramps, normalized pointer/keyboard coordinates and RGBA8 surface\nimages. UI adapters own event delivery, focus, translation, and drawing.\n"
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 24,
       "end_line": 24,
       "raw": "\n"
     },
     {
-      "id": "b000013",
+      "id": "b000014",
       "kind": "fenced_code",
       "start_line": 25,
       "end_line": 33,
@@ -119,14 +126,14 @@
       "closed": true
     },
     {
-      "id": "b000014",
+      "id": "b000015",
       "kind": "blank",
       "start_line": 34,
       "end_line": 34,
       "raw": "\n"
     },
     {
-      "id": "b000015",
+      "id": "b000016",
       "kind": "fenced_code",
       "start_line": 35,
       "end_line": 40,
@@ -136,42 +143,42 @@
       "closed": true
     },
     {
-      "id": "b000016",
+      "id": "b000017",
       "kind": "blank",
       "start_line": 41,
       "end_line": 41,
       "raw": "\n"
     },
     {
-      "id": "b000017",
+      "id": "b000018",
       "kind": "paragraph",
       "start_line": 42,
       "end_line": 45,
       "raw": "Consumers use `find_package(iiColorManager 0.1.1 CONFIG REQUIRED)` and\n`target_link_libraries(app PRIVATE iiColorManager::iiColorManager)`.\nThe project builds native code using the consumer's platform toolchain; host\ntests do not establish execution on other operating systems.\n"
     },
     {
-      "id": "b000018",
+      "id": "b000019",
       "kind": "blank",
       "start_line": 46,
       "end_line": 46,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000020",
       "kind": "paragraph",
       "start_line": 47,
       "end_line": 50,
       "raw": "See [color and interaction contracts](docs/ColorModes.md) and\n[Photoshop reference evidence](docs/PhotoshopEvidence.md). CMYK is a documented\ngeneric device model, not an ICC press conversion. This package does not claim\nnative Photoshop pixel equivalence or arbitrary document/profile conversion.\n"
     },
     {
-      "id": "b000020",
+      "id": "b000021",
       "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000022",
       "kind": "heading",
       "start_line": 52,
       "end_line": 52,
@@ -180,140 +187,126 @@
       "title": "License"
     },
     {
-      "id": "b000022",
+      "id": "b000023",
       "kind": "blank",
       "start_line": 53,
       "end_line": 53,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000024",
       "kind": "paragraph",
       "start_line": 54,
       "end_line": 54,
       "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
-      "id": "b000024",
+      "id": "b000025",
       "kind": "blank",
       "start_line": 55,
       "end_line": 55,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000026",
       "kind": "paragraph",
       "start_line": 56,
-      "end_line": 60,
-      "raw": "iiColorManager is an iiSDK module licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
-    },
-    {
-      "id": "b000026",
-      "kind": "blank",
-      "start_line": 61,
-      "end_line": 61,
-      "raw": "\n"
+      "end_line": 58,
+      "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
     },
     {
       "id": "b000027",
-      "kind": "paragraph",
-      "start_line": 62,
-      "end_line": 64,
-      "raw": "Every iiSDK module under SDK is Apache-2.0. iisacc products under Product\nare licensed under the GNU Affero General Public License\n(AGPL-3.0-or-later).\n"
+      "kind": "blank",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "\n"
     },
     {
-      "id": "b000028",
-      "kind": "blank",
-      "start_line": 65,
-      "end_line": 65,
-      "raw": "\n"
+      "kind": "paragraph",
+      "start_line": 60,
+      "end_line": 61,
+      "raw": "The copyright notice and attribution are in [NOTICE](NOTICE).\nThe Korean license guide is [docs/License.md](docs/License.md).\n",
+      "id": "b000028"
     },
     {
       "id": "b000029",
-      "kind": "paragraph",
-      "start_line": 66,
-      "end_line": 67,
-      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses.\n"
-    },
-    {
-      "id": "b000030",
       "kind": "blank",
-      "start_line": 68,
-      "end_line": 68,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000030",
       "kind": "heading",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 63,
+      "end_line": 63,
       "raw": "## Source header layout\n",
       "level": 2,
       "title": "Source header layout"
     },
     {
-      "id": "b000032",
+      "id": "b000031",
       "kind": "blank",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 64,
+      "end_line": 64,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000032",
       "kind": "paragraph",
-      "start_line": 71,
-      "end_line": 76,
+      "start_line": 65,
+      "end_line": 70,
       "raw": "Public headers and implementations live together directly in `src/`.\nThere is no separate authored `include/` tree. Existing public `#include` names\nand exported CMake targets are unchanged; installation still places only public\nheaders in the package include directory. CMake generates build-only forwarding\nheaders for the existing include names. Generated export headers belong to\n`build/`, not to the authored source tree.\n"
     },
     {
-      "id": "b000034",
+      "id": "b000033",
       "kind": "blank",
-      "start_line": 77,
-      "end_line": 77,
+      "start_line": 71,
+      "end_line": 71,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000034",
       "kind": "paragraph",
-      "start_line": 78,
-      "end_line": 80,
+      "start_line": 72,
+      "end_line": 74,
       "raw": "Validate this layout from the SDK workspace with\n`python3 -B tests/test_source_header_layout.py`. Reconfigure, build, run CTest,\nand verify a staged installed consumer after changing source/header paths.\n"
     },
     {
-      "id": "b000036",
+      "id": "b000035",
       "kind": "blank",
-      "start_line": 81,
-      "end_line": 81,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000036",
       "kind": "html",
-      "start_line": 82,
-      "end_line": 82,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
-      "id": "b000038",
+      "id": "b000037",
       "kind": "heading",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 77,
+      "end_line": 77,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000039",
+      "id": "b000038",
       "kind": "blank",
-      "start_line": 84,
-      "end_line": 84,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
-      "id": "b000040",
+      "id": "b000039",
       "kind": "list",
-      "start_line": 85,
-      "end_line": 88,
+      "start_line": 79,
+      "end_line": 82,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -339,11 +332,113 @@
       ]
     },
     {
-      "id": "b000041",
+      "id": "b000040",
       "kind": "html",
-      "start_line": 89,
-      "end_line": 89,
+      "start_line": 83,
+      "end_line": 83,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000041",
+      "kind": "blank",
+      "start_line": 84,
+      "end_line": 84,
+      "raw": "\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "heading",
+      "start_line": 85,
+      "end_line": 85,
+      "raw": "## ICC and document color management\n",
+      "level": 2,
+      "title": "ICC and document color management"
+    },
+    {
+      "id": "b000043",
+      "kind": "blank",
+      "start_line": 86,
+      "end_line": 86,
+      "raw": "\n"
+    },
+    {
+      "id": "b000044",
+      "kind": "paragraph",
+      "start_line": 87,
+      "end_line": 92,
+      "raw": "The full target includes ICC profile parsing, a caller-owned profile catalog,\nprofile assignment, document color-mode conversion, ICC transforms, soft\nproofing, and gamut warning masks. Bitmap, grayscale, indexed, RGB, CMYK, Lab,\nduotone, and multichannel data are supported through the documented contracts.\nDuotone and multichannel rendering accept explicit ICC profiles or approximate\ncaller-supplied ink colors and curves. No system profiles are discovered.\n"
+    },
+    {
+      "id": "b000045",
+      "kind": "blank",
+      "start_line": 93,
+      "end_line": 93,
+      "raw": "\n"
+    },
+    {
+      "id": "b000046",
+      "kind": "paragraph",
+      "start_line": 94,
+      "end_line": 99,
+      "raw": "Little CMS 2 is required for the full target. The optional CPython API is built\nby default and can be disabled with `IICOLORMANAGER_BUILD_PYTHON=OFF`. The\nheader-only Values component remains independent. The standard host build uses\n`iisdk-builder build --mode library --project . --platform host`; see the\n[color management contract](docs/ColorManagement.md) for sample formats,\nPython requests, installation, ink approximation, and limitations.\n"
+    },
+    {
+      "id": "b000047",
+      "kind": "blank",
+      "start_line": 100,
+      "end_line": 100,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 101,
+      "end_line": 101,
+      "raw": "---\n",
+      "id": "b000048"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 102,
+      "end_line": 102,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:25 KST · Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "id": "b000049"
+    },
+    {
+      "id": "b000050",
+      "kind": "blank",
+      "start_line": 103,
+      "end_line": 103,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 104,
+      "end_line": 104,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000051"
+    },
+    {
+      "id": "b000052",
+      "kind": "blank",
+      "start_line": 105,
+      "end_line": 105,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 106,
+      "end_line": 106,
+      "raw": "- 변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리",
+          "checked": null
+        }
+      ],
+      "id": "b000053"
     }
   ],
   "outline": [
@@ -356,7 +451,7 @@
       "start_line": 1
     },
     {
-      "block_id": "b000021",
+      "block_id": "b000022",
       "parent_id": "b000001",
       "level": 2,
       "title": "License",
@@ -364,42 +459,93 @@
       "start_line": 52
     },
     {
-      "block_id": "b000031",
+      "block_id": "b000030",
       "parent_id": "b000001",
       "level": 2,
       "title": "Source header layout",
       "anchor": "source-header-layout",
-      "start_line": 69
+      "start_line": 63
     },
     {
-      "block_id": "b000038",
+      "block_id": "b000037",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 83
+      "start_line": 77
+    },
+    {
+      "block_id": "b000042",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "ICC and document color management",
+      "anchor": "icc-and-document-color-management",
+      "start_line": 85
+    },
+    {
+      "block_id": "b000051",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 104
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000017",
+        "block_id": "b000003",
+        "line": 3,
+        "text": "The header-only `iiColorManager::Values` target provides shared encoded-sRGB",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000018",
         "line": 42,
         "text": "Consumers use `find_package(iiColorManager 0.1.1 CONFIG REQUIRED)` and",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000017",
+        "block_id": "b000018",
         "line": 45,
         "text": "tests do not establish execution on other operating systems.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000032",
+        "line": 67,
+        "text": "and exported CMake targets are unchanged; installation still places only public",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000032",
+        "line": 68,
+        "text": "headers in the package include directory. CMake generates build-only forwarding",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000046",
+        "line": 94,
+        "text": "Little CMS 2 is required for the full target. The optional CPython API is built",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000046",
+        "line": 96,
+        "text": "header-only Values component remains independent. The standard host build uses",
         "basis": "lexical_match",
         "context": "paragraph"
       }
     ],
     "commands": [
       {
-        "block_id": "b000015",
+        "block_id": "b000016",
         "language": "sh",
         "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure\ncmake --install build --prefix /path/to/iiColorManager\n"
       }
@@ -420,66 +566,73 @@
         "line": 7
       },
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
         "label": "color and interaction contracts",
         "target": "docs/ColorModes.md",
         "kind": "relative",
         "line": 47
       },
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
         "label": "Photoshop reference evidence",
         "target": "docs/PhotoshopEvidence.md",
         "kind": "relative",
         "line": 48
       },
       {
-        "block_id": "b000025",
-        "label": "Apache License, Version 2.0",
+        "block_id": "b000026",
+        "label": "Apache License 2.0",
         "target": "LICENSE",
         "kind": "relative",
         "line": 57
       },
       {
-        "block_id": "b000025",
+        "block_id": "b000028",
         "label": "NOTICE",
         "target": "NOTICE",
-        "kind": "relative",
-        "line": 59
-      },
-      {
-        "block_id": "b000025",
-        "label": "docs/License.md",
-        "target": "docs/License.md",
         "kind": "relative",
         "line": 60
       },
       {
-        "block_id": "b000040",
+        "block_id": "b000028",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 61
+      },
+      {
+        "block_id": "b000039",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 86
+        "line": 80
       },
       {
-        "block_id": "b000040",
+        "block_id": "b000039",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 87
+        "line": 81
       },
       {
-        "block_id": "b000040",
+        "block_id": "b000039",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 88
+        "line": 82
+      },
+      {
+        "block_id": "b000046",
+        "label": "color management contract",
+        "target": "docs/ColorManagement.md",
+        "kind": "relative",
+        "line": 98
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

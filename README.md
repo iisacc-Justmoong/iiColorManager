@@ -53,18 +53,12 @@ native Photoshop pixel equivalence or arbitrary document/profile conversion.
 
 SPDX-License-Identifier: Apache-2.0
 
-iiColorManager is an iiSDK module licensed under the
-[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).
-The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
-distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
-is [docs/License.md](docs/License.md).
+The original code and documentation in this repository are licensed under the
+[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
+weights retain their respective licenses.
 
-Every iiSDK module under SDK is Apache-2.0. iisacc products under Product
-are licensed under the GNU Affero General Public License
-(AGPL-3.0-or-later).
-
-Third-party and vendored code, libraries, fonts, tools, and model weights
-keep their original licenses.
+The copyright notice and attribution are in [NOTICE](NOTICE).
+The Korean license guide is [docs/License.md](docs/License.md).
 
 ## Source header layout
 
@@ -87,3 +81,26 @@ and verify a staged installed consumer after changing source/header paths.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+## ICC and document color management
+
+The full target includes ICC profile parsing, a caller-owned profile catalog,
+profile assignment, document color-mode conversion, ICC transforms, soft
+proofing, and gamut warning masks. Bitmap, grayscale, indexed, RGB, CMYK, Lab,
+duotone, and multichannel data are supported through the documented contracts.
+Duotone and multichannel rendering accept explicit ICC profiles or approximate
+caller-supplied ink colors and curves. No system profiles are discovered.
+
+Little CMS 2 is required for the full target. The optional CPython API is built
+by default and can be disabled with `IICOLORMANAGER_BUILD_PYTHON=OFF`. The
+header-only Values component remains independent. The standard host build uses
+`iisdk-builder build --mode library --project . --platform host`; see the
+[color management contract](docs/ColorManagement.md) for sample formats,
+Python requests, installation, ink approximation, and limitations.
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:25 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리
