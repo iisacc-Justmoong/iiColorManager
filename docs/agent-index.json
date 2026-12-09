@@ -13,15 +13,15 @@
     {
       "document_id": "urn:iisacc:document:e576a11d26e5f3549acbc9290f32769f93b16d9b9929613fc39b24f2ca6f26aa",
       "source": "AGENT.md",
-      "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "ac1e3b89e74028dfd857f3affa811702332e0f5a24cede89d68b0237f98030b2",
+      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "source_sha256": "a54742132a12a3d3a1e56a3a4d8b6e1c481e0fa0fb882e42362b4f4263fd8d0f",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:4f40a153ca94b7ee14ca739671f26ecf9dfff5fb1a7650cd53f97d960ca4c974",
       "source": "README.md",
-      "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "797dd32d90ca9d9b998d7d376d6955048c3b057c40842148170eee93f84472b9",
+      "agent_json": "docs/entrypoints/README.agent.json",
+      "source_sha256": "c629d175219a0f8cc0cdd25a95a9dd1422a69beff9a6848c0d1bfcbbbae7373c",
       "role": "overview"
     },
     {
@@ -56,7 +56,7 @@
       "document_id": "urn:iisacc:document:ffcc024b8fdfa10372c249965a754456174c93876dcad567b27587aaa7132399",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "73f84413226e966fdc64267aa9892b9edb559199891c95c46657767b11dab2f8",
+      "source_sha256": "7fa0785cae31b62bda13077caa9b0ac9f92c2308cbfce663247fb7f0d9303b5a",
       "role": "overview"
     },
     {
@@ -79,6 +79,13 @@
       "agent_json": "docs/ColorManagement.agent.json",
       "source_sha256": "fa2f3b6630950fe2d2ce1a6c4c3f933bd41c67f6192131c0a91e459b3f70471a",
       "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:dcb28966086195f1fe4d8241fefcc69959d4eb3f5024639a6053851dda08170a",
+      "source": "docs/License.md",
+      "agent_json": "docs/License.agent.json",
+      "source_sha256": "38050daa870342f113bdf1c6a8a858df00f2803bb115669ee63655efe917a10a",
+      "role": "guide"
     }
   ],
   "layout": {
@@ -89,8 +96,8 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "manual-projection",
-    "version": "1",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "73f84413226e966fdc64267aa9892b9edb559199891c95c46657767b11dab2f8",
-    "bytes": 1199,
-    "line_count": 20,
+    "sha256": "7fa0785cae31b62bda13077caa9b0ac9f92c2308cbfce663247fb7f0d9303b5a",
+    "bytes": 1520,
+    "line_count": 28,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -76,20 +76,19 @@
       "raw": "\n"
     },
     {
-      "id": "b000008",
-      "start_line": 8,
-      "end_line": 15,
-      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/ColorModes.md`](ColorModes.md); Agent JSON: [JSON](ColorModes.agent.json)\n- Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)\n- Document: [`docs/Performance.md`](Performance.md); Agent JSON: [JSON](Performance.agent.json)\n- Document: [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md); Agent JSON: [JSON](PhotoshopEvidence.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "kind": "list",
+      "start_line": 8,
+      "end_line": 16,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)\n- Document: [`docs/ColorModes.md`](ColorModes.md); Agent JSON: [JSON](ColorModes.agent.json)\n- Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)\n- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)\n- Document: [`docs/Performance.md`](Performance.md); Agent JSON: [JSON](Performance.agent.json)\n- Document: [`docs/PhotoshopEvidence.md`](PhotoshopEvidence.md); Agent JSON: [JSON](PhotoshopEvidence.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n",
       "items": [
         {
           "marker": "-",
-          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)",
           "checked": null
         },
         {
@@ -100,6 +99,11 @@
         {
           "marker": "-",
           "text": "Document: [`docs/ColorValues.md`](ColorValues.md); Agent JSON: [JSON](ColorValues.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)",
           "checked": null
         },
         {
@@ -122,27 +126,28 @@
           "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
           "checked": null
         }
-      ]
+      ],
+      "id": "b000008"
     },
     {
       "id": "b000009",
       "kind": "html",
-      "start_line": 16,
-      "end_line": 16,
+      "start_line": 17,
+      "end_line": 17,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 17,
-      "end_line": 17,
+      "start_line": 18,
+      "end_line": 18,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "heading",
-      "start_line": 18,
-      "end_line": 18,
+      "start_line": 19,
+      "end_line": 19,
       "raw": "## 색상 관리 계약\n",
       "level": 2,
       "title": "색상 관리 계약"
@@ -150,15 +155,15 @@
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 19,
-      "end_line": 19,
+      "start_line": 20,
+      "end_line": 20,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "list",
-      "start_line": 20,
-      "end_line": 20,
+      "start_line": 21,
+      "end_line": 21,
       "raw": "- [문서 색상 관리](ColorManagement.md)와 [에이전트 문서](ColorManagement.agent.json)\n",
       "items": [
         {
@@ -167,6 +172,64 @@
           "text": "[문서 색상 관리](ColorManagement.md)와 [에이전트 문서](ColorManagement.agent.json)"
         }
       ]
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "---\n",
+      "id": "b000015"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:25 KST · Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "id": "b000016"
+    },
+    {
+      "id": "b000017",
+      "kind": "blank",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 26,
+      "end_line": 26,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000018"
+    },
+    {
+      "id": "b000019",
+      "kind": "blank",
+      "start_line": 27,
+      "end_line": 27,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "- 변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리",
+          "checked": null
+        }
+      ],
+      "id": "b000020"
     }
   ],
   "outline": [
@@ -192,7 +255,15 @@
       "level": 2,
       "title": "색상 관리 계약",
       "anchor": "색상-관리-계약",
-      "start_line": 18
+      "start_line": 19
+    },
+    {
+      "block_id": "b000018",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 26
     }
   ],
   "indexes": {
@@ -209,7 +280,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "Entrypoints/AGENT.agent.json",
+        "target": "entrypoints/AGENT.agent.json",
         "kind": "relative",
         "line": 8
       },
@@ -223,7 +294,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "Entrypoints/README.agent.json",
+        "target": "entrypoints/README.agent.json",
         "kind": "relative",
         "line": 9
       },
@@ -257,80 +328,94 @@
       },
       {
         "block_id": "b000008",
+        "label": "`docs/License.md`",
+        "target": "License.md",
+        "kind": "relative",
+        "line": 12
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "License.agent.json",
+        "kind": "relative",
+        "line": 12
+      },
+      {
+        "block_id": "b000008",
         "label": "`docs/Performance.md`",
         "target": "Performance.md",
         "kind": "relative",
-        "line": 12
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Performance.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/PhotoshopEvidence.md`",
         "target": "PhotoshopEvidence.md",
         "kind": "relative",
-        "line": 13
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PhotoshopEvidence.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 14
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 15
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 16
       },
       {
         "block_id": "b000013",
-        "line": 20,
         "label": "문서 색상 관리",
         "target": "ColorManagement.md",
-        "kind": "relative"
+        "kind": "relative",
+        "line": 21
       },
       {
         "block_id": "b000013",
-        "line": 20,
         "label": "에이전트 문서",
         "target": "ColorManagement.agent.json",
-        "kind": "relative"
+        "kind": "relative",
+        "line": 21
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "manual-projection",
-    "version": "1",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

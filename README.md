@@ -57,6 +57,9 @@ The original code and documentation in this repository are licensed under the
 [Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
 weights retain their respective licenses.
 
+The copyright notice and attribution are in [NOTICE](NOTICE).
+The Korean license guide is [docs/License.md](docs/License.md).
+
 ## Source header layout
 
 Public headers and implementations live together directly in `src/`.
@@ -94,3 +97,10 @@ header-only Values component remains independent. The standard host build uses
 `iisdk-builder build --mode library --project . --platform host`; see the
 [color management contract](docs/ColorManagement.md) for sample formats,
 Python requests, installation, ink approximation, and limitations.
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:25 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:25:02+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리
