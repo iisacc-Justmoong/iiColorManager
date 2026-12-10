@@ -148,6 +148,19 @@ int main() try {
     check(!DocumentColorModeConverter{}.execute({doc, srgb, srgb, DocumentColorMode::Indexed}), "missing palette accepted");
 
     Ink ink{"Black", {0,0,0}, {{0,0}, {1,1}}};
+    const std::vector<Ink> processInks{{"Cyan",{55,-30,-40},{{0,0},{1,1}}},
+                                      {"Magenta",{60,50,-10},{{0,0},{1,1}}},
+                                      {"Yellow",{90,-5,80},{{0,0},{1,1}}}};
+    const ColorImage nativeRgb{1,1,DocumentColorMode::Rgb,3,{1,.5,0},{.25}};
+    const auto spotSeparation=ProcessToSpotChannels{}.execute({&nativeRgb,processInks,1,4096});
+    check(spotSeparation && spotSeparation->mode==DocumentColorMode::Multichannel &&
+          spotSeparation->samples==std::vector<double>({0,.5,1}) && spotSeparation->alpha==nativeRgb.alpha,
+          "RGB process channels were not separated directly into complementary spot inks");
+    const std::vector<Ink> fourInks{processInks[0],processInks[1],processInks[2],ink};
+    const auto cmykSeparation=ProcessToSpotChannels{}.execute({&cmykImage,fourInks,1,4096});
+    check(cmykSeparation && cmykSeparation->samples==cmykImage.samples &&
+          !ProcessToSpotChannels{}.execute({&nativeRgb,processInks,1,8}),
+          "CMYK spot separation or its output budget failed");
     modeRequest.destinationMode = DocumentColorMode::Duotone;
     modeRequest.destinationProfile = {};
     modeRequest.inks = {ink};

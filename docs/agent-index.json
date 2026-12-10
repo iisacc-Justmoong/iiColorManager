@@ -77,7 +77,7 @@
       "document_id": "urn:iisacc:document:902d6bca9e821daa1a05dc6952eaddd17d3b7d52e1c911f29182aff8af2e4e81",
       "source": "docs/ColorManagement.md",
       "agent_json": "docs/ColorManagement.agent.json",
-      "source_sha256": "fa2f3b6630950fe2d2ce1a6c4c3f933bd41c67f6192131c0a91e459b3f70471a",
+      "source_sha256": "6bb61a9d4b5cb2c047e749f9112b228a326117cef175b5b5c40613aa5190ee5b",
       "role": "guide"
     }
   ],

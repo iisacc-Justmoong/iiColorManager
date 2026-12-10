@@ -1,7 +1,11 @@
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include "ColorManagement.h"
+#include "ColorVision.h"
+#include "NativeColorSamples.h"
+#include "NativeLayerConversion.h"
 
+#include <algorithm>
 #include <array>
 #include <limits>
 #include <memory>
@@ -236,6 +240,18 @@ PyObject* execute(PyObject*, PyObject* args) {
     try {
         const std::string op(operation);
         if (op == "parse") return pyDescriptor(checked(IccProfileParser{}.execute(readProfile(request))));
+        if (op == "builtin_profile") {
+            const auto kind=stringField(request,"kind");BuiltinProfileRequest input;
+            if (kind=="srgb") input.kind=BuiltinProfileKind::Srgb;
+            else if (kind=="linear_srgb") input.kind=BuiltinProfileKind::LinearSrgb;
+            else if (kind=="lab_d50") input.kind=BuiltinProfileKind::LabD50;
+            else if (kind=="gray_gamma") input.kind=BuiltinProfileKind::GrayGamma;
+            else bad("Unknown built-in profile kind");
+            input.id=stringField(request,"id");
+            if (auto* gamma=field(request,"gray_gamma")) input.grayGamma=number(gamma);
+            input.maximumBytes=integer(field(request,"maximum_bytes",true),"maximum_bytes");
+            return pyProfile(checked(BuiltinColorProfileFactory{}.execute(input)));
+        }
         if (op == "catalog") {
             CatalogRequest input;
             auto action = stringField(request, "action", "list");
@@ -263,7 +279,9 @@ PyObject* execute(PyObject*, PyObject* args) {
             IccTransformRequest input{readImage(field(request, "image", true)), readProfile(field(request, "source_profile", true)),
                 readProfile(field(request, "destination_profile", true)), readMode(stringField(request, "destination_mode", "rgb")),
                 readIntent(field(request, "intent")), boolean(field(request, "black_point_compensation"))};
-            return pyImage(checked(IccColorTransform{}.execute(input)));
+            auto output=boolean(field(request,"extended_range"))
+                ? IccExtendedColorTransform{}.execute({std::move(input)}) : IccColorTransform{}.execute(input);
+            return pyImage(checked(std::move(output)));
         }
         if (op == "convert") {
             ColorModeRequest input{readDocument(field(request, "document", true)), readProfile(field(request, "source_profile")),
@@ -272,6 +290,149 @@ PyObject* execute(PyObject*, PyObject* args) {
             if (auto* channels = field(request, "destination_channels")) input.destinationChannels = integer(channels, "destination_channels");
             if (auto* threshold = field(request, "bitmap_threshold")) input.bitmapThreshold = number(threshold);
             return pyDocument(checked(DocumentColorModeConverter{}.execute(input)));
+        }
+        if (op == "process_to_spot") {
+            const auto maximumPixels=integer(field(request,"maximum_pixels",true),"maximum_pixels");
+            const auto maximumBytes=integer(field(request,"maximum_bytes",true),"maximum_bytes");
+            auto* raw=field(request,"image",true);
+            auto values=sequence(field(raw,"samples",true),"Expected image samples");
+            auto* rawAlpha=field(raw,"alpha");
+            auto alpha=rawAlpha ? sequence(rawAlpha,"Expected alpha samples") : PyRef{};
+            const auto sampleCount=PySequence_Fast_GET_SIZE(values.get());
+            const auto alphaCount=alpha ? PySequence_Fast_GET_SIZE(alpha.get()) : 0;
+            if (sampleCount<0 || alphaCount<0 || std::size_t(sampleCount)>maximumBytes/sizeof(double) ||
+                std::size_t(alphaCount)>maximumBytes/sizeof(double)-std::size_t(sampleCount))
+                bad("Spot separation input exceeds its byte limit");
+            auto image=readImage(raw);auto inks=readInks(field(request,"inks",true));
+            return pyImage(checked(ProcessToSpotChannels{}.execute({&image,inks,maximumPixels,maximumBytes})));
+        }
+        if (op == "native_samples") {
+            const auto action=stringField(request,"action");
+            const auto maxPixels=integer(field(request,"maximum_pixels",true),"maximum_pixels");
+            const auto maxBytes=integer(field(request,"maximum_bytes",true),"maximum_bytes");
+            if (!maxPixels || !maxBytes) bad("Native sample limits must be positive");
+            const auto depthValue=integer(field(request,"depth",true),"depth");
+            if (depthValue!=8 && depthValue!=16 && depthValue!=32) bad("Unsupported native sample depth");
+            const auto depth=static_cast<NativeSampleDepth>(depthValue);
+            if (action=="decode") {
+                auto* data=field(request,"bytes",true);
+                if (!PyBytes_Check(data) || static_cast<std::size_t>(PyBytes_GET_SIZE(data))>maxBytes)
+                    bad("Native bytes exceed the input budget");
+                const auto* begin=reinterpret_cast<const std::uint8_t*>(PyBytes_AS_STRING(data));
+                NativeColorSamples native{integer(field(request,"width",true),"width"),
+                    integer(field(request,"height",true),"height"),readMode(stringField(request,"mode")),
+                    depth,boolean(field(request,"alpha")),{begin,begin+PyBytes_GET_SIZE(data)}};
+                auto result=checked(NativeColorSampleCodec{}.execute({NativeSampleAction::Decode,&native,nullptr,
+                    depth,false,maxPixels,maxBytes}));
+                return pyImage(*result.image);
+            }
+            if (action=="encode") {
+                auto* value=field(request,"image",true);
+                auto samples=sequence(field(value,"samples",true),"Expected image samples");
+                const auto count=PySequence_Fast_GET_SIZE(samples.get());
+                auto* rawAlpha=field(value,"alpha");
+                auto alpha=rawAlpha ? sequence(rawAlpha,"Expected alpha samples") : PyRef{};
+                const auto alphaCount=alpha ? PySequence_Fast_GET_SIZE(alpha.get()) : 0;
+                if (count<0 || alphaCount<0 || std::size_t(count)>maxBytes/sizeof(double) ||
+                    std::size_t(alphaCount)>maxBytes/sizeof(double)-std::size_t(count))
+                    bad("Native image samples exceed the input budget");
+                for (const auto* name:{"palette","inks"}) if (auto* extra=field(value,name)) {
+                    auto entries=sequence(extra,"Expected an empty color metadata sequence");
+                    if (PySequence_Fast_GET_SIZE(entries.get())) bad("Native samples cannot encode palette or ink metadata");
+                }
+                auto image=readImage(value);
+                auto result=checked(NativeColorSampleCodec{}.execute({NativeSampleAction::Encode,nullptr,&image,
+                    depth,boolean(field(request,"alpha")),maxPixels,maxBytes}));
+                const auto& native=*result.native;PyRef output(PyDict_New());
+                if (!output) throw std::runtime_error("Python allocation failed");
+                set(output.get(),"width",PyLong_FromUnsignedLong(native.width));
+                set(output.get(),"height",PyLong_FromUnsignedLong(native.height));
+                set(output.get(),"mode",PyUnicode_FromString(modeName(native.mode)));
+                set(output.get(),"depth",PyLong_FromUnsignedLong(static_cast<unsigned>(native.depth)));
+                set(output.get(),"alpha",PyBool_FromLong(native.alpha));
+                set(output.get(),"bytes",PyBytes_FromStringAndSize(reinterpret_cast<const char*>(native.bytes.data()),
+                    static_cast<Py_ssize_t>(native.bytes.size())));
+                return output.release();
+            }
+            bad("Unknown native sample action");
+        }
+        if (op == "convert_native_layers") {
+            const auto maxLayers=integer(field(request,"maximum_layers",true),"maximum_layers");
+            const auto maxPixels=integer(field(request,"maximum_pixels",true),"maximum_pixels");
+            const auto maxBytes=integer(field(request,"maximum_bytes",true),"maximum_bytes");
+            if (!maxLayers || !maxPixels || !maxBytes) bad("Native layer limits must be positive");
+            const auto depth=[](PyObject* value,const char* label) {
+                const auto bits=integer(value,label);
+                if (bits!=8 && bits!=16 && bits!=32) bad("Unsupported native sample depth");
+                return static_cast<NativeSampleDepth>(bits);
+            };
+            const auto sourceMode=readMode(stringField(request,"source_mode"));
+            const auto destinationMode=readMode(stringField(request,"destination_mode"));
+            const auto sourceDepth=depth(field(request,"source_depth",true),"source_depth");
+            const auto destinationDepth=depth(field(request,"destination_depth",true),"destination_depth");
+            auto entries=sequence(field(request,"layers",true),"Expected native layers");
+            const auto count=PySequence_Fast_GET_SIZE(entries.get());
+            if (count<0 || static_cast<std::size_t>(count)>maxLayers) bad("Too many native layers");
+            if (static_cast<std::size_t>(count)>maxBytes/sizeof(NativeColorLayer))
+                bad("Native layer metadata exceeds the memory budget");
+            std::size_t inputBytes=0;
+            const auto charge=[&](std::size_t amount) {
+                if (inputBytes>maxBytes || amount>maxBytes-inputBytes) bad("Native inputs exceed the memory budget");
+                inputBytes+=amount;
+            };
+            charge(static_cast<std::size_t>(count)*sizeof(NativeColorLayer));
+            std::vector<NativeColorLayer> layers;layers.reserve(static_cast<std::size_t>(count));
+            for (Py_ssize_t i=0;i<count;++i) {
+                auto* entry=PySequence_Fast_GET_ITEM(entries.get(),i);
+                auto id=stringField(entry,"id");charge(id.size());auto* data=field(entry,"bytes",true);
+                if (!PyBytes_Check(data)) bad("Native layer bytes must be bytes");
+                const auto size=static_cast<std::size_t>(PyBytes_GET_SIZE(data));charge(size);
+                const auto* begin=reinterpret_cast<const std::uint8_t*>(PyBytes_AS_STRING(data));
+                NativeColorSamples native{integer(field(entry,"width",true),"width"),
+                    integer(field(entry,"height",true),"height"),sourceMode,sourceDepth,
+                    boolean(field(entry,"alpha")),{begin,begin+size}};
+                layers.push_back({std::move(id),std::move(native)});
+            }
+            auto* source=field(request,"source_profile"),*destination=field(request,"destination_profile");
+            const auto profile=[&](PyObject* value) {
+                if (!value || value==Py_None) return ProfileData{};
+                auto* bytes=field(value,"bytes");
+                if (bytes) {if (!PyBytes_Check(bytes)) bad("Profile bytes must be bytes");charge(PyBytes_GET_SIZE(bytes));}
+                auto result=readProfile(value);charge(result.id.size());return result;
+            };
+            auto sourceProfile=profile(source),destinationProfile=profile(destination);
+            const auto working=(maxBytes-inputBytes)/2;
+            if (!working) bad("Native conversion has no working memory budget");
+            auto result=checked(convertNativeLayers({layers,sourceMode,sourceDepth,destinationMode,destinationDepth,
+                source && source!=Py_None ? &sourceProfile : nullptr,
+                destination && destination!=Py_None ? &destinationProfile : nullptr,
+                readIntent(field(request,"intent")),boolean(field(request,"black_point_compensation")),
+                maxLayers,maxPixels,working,boolean(field(request,"clip_rgb8_preview"))}));
+            PyRef output(PyList_New(static_cast<Py_ssize_t>(result.size())));
+            if (!output) throw std::runtime_error("Python allocation failed");
+            for (std::size_t i=0;i<result.size();++i) {
+                const auto& layer=result[i];PyRef item(PyDict_New());
+                if (!item) throw std::runtime_error("Python allocation failed");
+                set(item.get(),"id",pyString(layer.id));
+                set(item.get(),"width",PyLong_FromUnsignedLong(layer.samples.width));
+                set(item.get(),"height",PyLong_FromUnsignedLong(layer.samples.height));
+                set(item.get(),"mode",PyUnicode_FromString(modeName(layer.samples.mode)));
+                set(item.get(),"depth",PyLong_FromUnsignedLong(static_cast<unsigned>(layer.samples.depth)));
+                set(item.get(),"alpha",PyBool_FromLong(layer.samples.alpha));
+                set(item.get(),"bytes",PyBytes_FromStringAndSize(reinterpret_cast<const char*>(layer.samples.bytes.data()),
+                    static_cast<Py_ssize_t>(layer.samples.bytes.size())));
+                PyList_SET_ITEM(output.get(),static_cast<Py_ssize_t>(i),item.release());
+            }
+            return output.release();
+        }
+        if (op == "color_vision") {
+            const auto image=readImage(field(request,"image",true));
+            const auto values=readNumbers(field(request,"matrix",true));
+            if (values.size()!=9) bad("Color-vision matrix must contain nine numbers");
+            std::array<double,9> matrix{};
+            std::copy(values.begin(),values.end(),matrix.begin());
+            const auto limit=integer(field(request,"maximum_pixels",true),"maximum_pixels");
+            return pyImage(checked(ColorVisionTransform{}.execute({image,matrix,limit})));
         }
         if (op == "proof") return pyImage(checked(SoftProofTransform{}.execute(readProof(request))));
         if (op == "gamut") {

@@ -18,11 +18,11 @@ if(PROJECT_IS_TOP_LEVEL AND CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
         message(FATAL_ERROR "Set CMAKE_INSTALL_PREFIX explicitly")
     endif()
 endif()
-foreach(_header ColorManager.h ColorValue.h ColorManagement.h)
+foreach(_header ColorManager.h ColorValue.h ColorManagement.h ColorVision.h NativeColorSamples.h NativeLayerConversion.h)
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/include/iiColorManager/${_header}"
         CONTENT "#pragma once\n#include \"${CMAKE_CURRENT_SOURCE_DIR}/src/${_header}\"\n")
 endforeach()
-add_library(iiColorManager src/ColorManager.cpp src/ColorManagement.cpp)
+add_library(iiColorManager src/ColorManager.cpp src/ColorManagement.cpp src/ColorVision.cpp src/NativeColorSamples.cpp src/NativeLayerConversion.cpp)
 add_library(iiColorManager::iiColorManager ALIAS iiColorManager)
 add_library(iiColorManagerValues INTERFACE)
 add_library(iiColorManager::Values ALIAS iiColorManagerValues)
@@ -88,6 +88,9 @@ install(TARGETS iiColorManagerValues EXPORT iiColorManagerValuesTargets COMPONEN
 install(FILES
     src/ColorManager.h
     src/ColorManagement.h
+    src/NativeColorSamples.h
+    src/NativeLayerConversion.h
+    src/ColorVision.h
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiColorManager)
 install(FILES src/ColorValue.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiColorManager COMPONENT Values)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/include/iiColorManager/Export.h"

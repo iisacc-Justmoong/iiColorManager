@@ -3,7 +3,9 @@
 #include <iiColorManager/Export.h>
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <expected>
+#include <span>
 #include <string>
 #include <vector>
 
@@ -15,6 +17,23 @@ template<class T> using ColorResult = std::expected<T, ColorManagementError>;
 
 /// The bytes are owned by this value. The caller supplies the stable, nonempty ID.
 struct ProfileData { std::string id; std::vector<std::uint8_t> bytes; };
+
+enum class BuiltinProfileKind { Srgb, LabD50, GrayGamma, LinearSrgb };
+// Explicit built-in profile construction, without looking up host profiles.
+// Gray gamma is used only for GrayGamma. The result owns its bytes and ID;
+// the caller chooses policy, lifetime, persistence and the output byte limit.
+struct BuiltinProfileRequest {
+    BuiltinProfileKind kind=BuiltinProfileKind::Srgb;
+    std::string id;
+    double grayGamma=2.2;
+    std::size_t maximumBytes=0;
+};
+class IICOLORMANAGER_EXPORT BuiltinColorProfileFactory final {
+public:
+    // Creates a self-contained Little CMS profile in an isolated context.
+    // Invalid parameters or a bounded allocation failure return an error.
+    [[nodiscard]] ColorResult<ProfileData> execute(const BuiltinProfileRequest&) const;
+};
 
 /// Parsed ICC metadata. Description is UTF-8; signatures retain their four-byte ICC spelling.
 struct ColorProfileDescriptor {
@@ -107,6 +126,15 @@ public:
     /// Preserves alpha; incompatible profiles, unsupported directions and bad data fail.
     [[nodiscard]] ColorResult<ColorImage> execute(const IccTransformRequest&) const;
 };
+// A separate request and entry point keep the existing bounded transform ABI
+// intact. Finite extended-range Gray/RGB input and output are never implicitly
+// clipped. Extended input and output profiles must not use LUT transforms;
+// bounded CMYK/Lab input may use its ordinary ICC transform.
+struct IccExtendedTransformRequest { IccTransformRequest transform; };
+class IICOLORMANAGER_EXPORT IccExtendedColorTransform final {
+public:
+    [[nodiscard]] ColorResult<ColorImage> execute(const IccExtendedTransformRequest&) const;
+};
 
 /// Conversion options. Indexed output requires a palette; Bitmap uses threshold.
 /// Duotone and Multichannel require inks unless an ICC channel profile supplies
@@ -125,6 +153,24 @@ class IICOLORMANAGER_EXPORT DocumentColorModeConverter final {
 public:
     /// Returns a new image and policy; malformed inputs and unavailable ICC directions fail.
     [[nodiscard]] ColorResult<ColorDocument> execute(const ColorModeRequest&) const;
+};
+
+// Map process channels directly to caller-described spot inks without a
+// profile round trip. RGB and gray brightness become complementary ink
+// coverage; CMYK coverage is retained. Alpha is copied, not flattened. The
+// caller owns the input image and ink definitions for this synchronous call,
+// chooses all output limits, and controls publication and thread ordering.
+struct ProcessToSpotRequest {
+    const ColorImage* image=nullptr;
+    std::span<const Ink> inks;
+    std::size_t maximumPixels=0,maximumBytes=0;
+};
+class IICOLORMANAGER_EXPORT ProcessToSpotChannels final {
+public:
+    // Gray requires one ink, RGB three and CMYK four, in source order.
+    // Invalid channels, ink definitions or resource limits return an error
+    // without mutating any caller-owned data or accessing external resources.
+    [[nodiscard]] ColorResult<ColorImage> execute(const ProcessToSpotRequest&) const;
 };
 
 /// Proofing profiles are explicit, including the display/output profile.
@@ -147,4 +193,5 @@ public:
     /// Uses context-local alarm codes; an ordinary display color cannot collide with them.
     [[nodiscard]] ColorResult<std::vector<std::uint8_t>> execute(const ProofRequest&) const;
 };
+
 } // namespace iiColorManager

@@ -7,6 +7,7 @@
 #include <climits>
 #include <limits>
 #include <memory>
+#include <new>
 #include <set>
 #include <string_view>
 #include <type_traits>
@@ -137,7 +138,7 @@ double inverseTone(const Ink& ink, double output) {
 }
 
 // Reject malformed arrays before performing size arithmetic or calling the CMM.
-ColorResult<bool> validate(const ColorImage& image) {
+ColorResult<bool> validate(const ColorImage& image,bool extendedRange=false) {
     if (!image.width || !image.height || image.width > 16000000u / image.height) return std::unexpected(error("Invalid image dimensions"));
     unsigned expected = 0;
     switch (image.mode) {
@@ -165,7 +166,10 @@ ColorResult<bool> validate(const ColorImage& image) {
             if (!std::isfinite(v) || (i % 3 == 0 ? (v < 0 || v > 100) : (v < -128 || v > 127))) return std::unexpected(error("Invalid Lab sample"));
         } else if (image.mode == DocumentColorMode::Indexed) {
             if (!std::isfinite(v) || v < 0 || v >= static_cast<double>(image.palette.size()) || std::floor(v) != v) return std::unexpected(error("Invalid palette index"));
-        } else if (!unit(v) || (image.mode == DocumentColorMode::Bitmap && v != 0 && v != 1)) return std::unexpected(error("Invalid color sample"));
+        } else if ((!unit(v) && !(extendedRange && std::isfinite(v) &&
+                   (image.mode==DocumentColorMode::Rgb || image.mode==DocumentColorMode::Gray))) ||
+                   (image.mode == DocumentColorMode::Bitmap && v != 0 && v != 1))
+            return std::unexpected(error("Invalid color sample"));
     }
     return true;
 }
@@ -208,8 +212,9 @@ std::vector<double> cmmInput(const ColorImage& image, cmsHPROFILE profile) {
     if (inkSpace(profile)) for (auto& value : values) value *= 100;
     return values;
 }
-void normalizeOutput(std::vector<double>& values, cmsHPROFILE profile, DocumentColorMode mode) {
+void normalizeOutput(std::vector<double>& values, cmsHPROFILE profile, DocumentColorMode mode,bool extended=false) {
     if (inkSpace(profile)) for (auto& value : values) value /= 100;
+    if (extended) return;
     for (std::size_t i = 0; i < values.size(); ++i) {
         if (mode == DocumentColorMode::Lab) values[i] = std::clamp(values[i], i % 3 ? -128. : 0., i % 3 ? 127. : 100.);
         else values[i] = std::clamp(values[i], 0., 1.);
@@ -217,8 +222,8 @@ void normalizeOutput(std::vector<double>& values, cmsHPROFILE profile, DocumentC
 }
 
 // Shared implementation is a function, not an execution-object dependency.
-ColorResult<ColorImage> transformImage(const IccTransformRequest& request) {
-    if (auto valid = validate(request.image); !valid) return std::unexpected(valid.error());
+ColorResult<ColorImage> transformImage(const IccTransformRequest& request,bool extendedRange=false) {
+    if (auto valid = validate(request.image,extendedRange); !valid) return std::unexpected(valid.error());
     if (request.image.mode == DocumentColorMode::Bitmap || request.image.mode == DocumentColorMode::Indexed || request.image.mode == DocumentColorMode::Duotone ||
         request.destinationMode == DocumentColorMode::Bitmap || request.destinationMode == DocumentColorMode::Indexed || request.destinationMode == DocumentColorMode::Duotone)
         return std::unexpected(error("ICC transform requires native color channels"));
@@ -233,6 +238,12 @@ ColorResult<ColorImage> transformImage(const IccTransformRequest& request) {
     auto destinationCount = compatible(destination.get(), request.destinationMode, 0);
     if (!sourceCount) return std::unexpected(sourceCount.error());
     if (!destinationCount) return std::unexpected(destinationCount.error());
+    const bool extendedInput=request.image.mode==DocumentColorMode::Rgb || request.image.mode==DocumentColorMode::Gray;
+    if (extendedRange &&
+        ((request.destinationMode!=DocumentColorMode::Rgb && request.destinationMode!=DocumentColorMode::Gray) ||
+         (extendedInput && cmsIsCLUT(source.get(),rendering,LCMS_USED_AS_INPUT)) ||
+         cmsIsCLUT(destination.get(),rendering,LCMS_USED_AS_OUTPUT)))
+        return std::unexpected(error("Extended-range conversion requires Gray/RGB non-LUT profiles"));
     const auto sourceFormat = cmsFormatterForColorspaceOfProfile(source.get(), 0, true);
     const auto destinationFormat = cmsFormatterForColorspaceOfProfile(destination.get(), 0, true);
     const auto flags = request.blackPointCompensation ? cmsFLAGS_BLACKPOINTCOMPENSATION : 0;
@@ -243,7 +254,9 @@ ColorResult<ColorImage> transformImage(const IccTransformRequest& request) {
     output.samples.resize(pixels(output) * output.channels);
     output.alpha = request.image.alpha;
     cmsDoTransform(transform.get(), input.data(), output.samples.data(), static_cast<cmsUInt32Number>(pixels(output)));
-    normalizeOutput(output.samples, destination.get(), output.mode);
+    normalizeOutput(output.samples, destination.get(), output.mode,extendedRange);
+    if (!std::all_of(output.samples.begin(),output.samples.end(),[](double value) {return std::isfinite(value);}))
+        return std::unexpected(error("ICC conversion returned non-finite color samples"));
     return output;
 }
 
@@ -438,6 +451,52 @@ ColorResult<ColorDocument> ProfileAssignment::execute(const ProfileAssignmentReq
     return result;
 }
 ColorResult<ColorImage> IccColorTransform::execute(const IccTransformRequest& request) const { return transformImage(request); }
+ColorResult<ColorImage> IccExtendedColorTransform::execute(const IccExtendedTransformRequest& request) const {
+    return transformImage(request.transform,true);
+}
+
+ColorResult<ProfileData> BuiltinColorProfileFactory::execute(const BuiltinProfileRequest& request) const {
+    if (request.id.empty() || !request.maximumBytes || !std::isfinite(request.grayGamma) ||
+        request.grayGamma<0.1 || request.grayGamma>10)
+        return std::unexpected(error("Invalid built-in profile request"));
+    try {
+        Context context(cmsCreateContext(nullptr,nullptr));
+        if (!context) return std::unexpected(error("Cannot create color context"));
+        Profile profile;
+        switch (request.kind) {
+        case BuiltinProfileKind::Srgb:profile.reset(cmsCreate_sRGBProfileTHR(context.get()));break;
+        case BuiltinProfileKind::LabD50:profile.reset(cmsCreateLab4ProfileTHR(context.get(),nullptr));break;
+        case BuiltinProfileKind::LinearSrgb: {
+            // Standard sRGB primaries and D65 white, but with a unit transfer
+            // curve. This explicitly distinguishes linear HDR samples from
+            // gamma-encoded 8/16-bit display values.
+            const cmsCIExyY white{0.3127,0.3290,1.0};
+            const cmsCIExyYTRIPLE primaries{{0.64,0.33,1.0},{0.30,0.60,1.0},{0.15,0.06,1.0}};
+            using Curve=std::unique_ptr<cmsToneCurve,decltype(&cmsFreeToneCurve)>;
+            Curve curve(cmsBuildGamma(context.get(),1.0),cmsFreeToneCurve);
+            if (!curve) return std::unexpected(error("Cannot create linear RGB tone curve"));
+            cmsToneCurve* curves[3]{curve.get(),curve.get(),curve.get()};
+            profile.reset(cmsCreateRGBProfileTHR(context.get(),&white,&primaries,curves));
+            break;
+        }
+        case BuiltinProfileKind::GrayGamma: {
+            using Curve=std::unique_ptr<cmsToneCurve,decltype(&cmsFreeToneCurve)>;
+            Curve curve(cmsBuildGamma(context.get(),request.grayGamma),cmsFreeToneCurve);
+            if (!curve) return std::unexpected(error("Cannot create gray tone curve"));
+            profile.reset(cmsCreateGrayProfileTHR(context.get(),cmsD50_xyY(),curve.get()));
+            break;
+        }
+        default:return std::unexpected(error("Unknown built-in profile kind"));
+        }
+        cmsUInt32Number bytes=0;
+        if (!profile || !cmsSaveProfileToMem(profile.get(),nullptr,&bytes) || !bytes || bytes>request.maximumBytes)
+            return std::unexpected(error("Built-in profile exceeds its limit or cannot be encoded"));
+        ProfileData output{request.id,std::vector<std::uint8_t>(bytes)};
+        if (!cmsSaveProfileToMem(profile.get(),output.bytes.data(),&bytes) || bytes!=output.bytes.size())
+            return std::unexpected(error("Cannot encode the built-in profile"));
+        return output;
+    } catch (const std::bad_alloc&) {return std::unexpected(error("Insufficient memory for built-in profile"));}
+}
 
 ColorResult<ColorDocument> DocumentColorModeConverter::execute(const ColorModeRequest& request) const {
     if (auto valid = validate(request.document.image); !valid) return std::unexpected(valid.error());
@@ -521,6 +580,45 @@ ColorResult<ColorDocument> DocumentColorModeConverter::execute(const ColorModeRe
     output.policy.profileId = request.destinationProfile.id;
     return output;
 }
+ColorResult<ColorImage> ProcessToSpotChannels::execute(const ProcessToSpotRequest& request) const {
+    try {
+        if (!request.image || !request.maximumPixels || !request.maximumBytes)
+            return std::unexpected(error("Missing process image or spot-channel limits"));
+        const auto& image=*request.image;
+        if (auto valid=validate(image); !valid) return std::unexpected(valid.error());
+        if (image.mode!=DocumentColorMode::Gray && image.mode!=DocumentColorMode::Rgb &&
+            image.mode!=DocumentColorMode::Cmyk)
+            return std::unexpected(error("Spot separation requires Gray, RGB or CMYK process channels"));
+        if (request.inks.size()!=image.channels ||
+            !std::all_of(request.inks.begin(),request.inks.end(),validInk))
+            return std::unexpected(error("Spot ink definitions must match the process channels"));
+        const auto count=pixels(image);
+        if (count>request.maximumPixels || image.samples.size()>request.maximumBytes/sizeof(double))
+            return std::unexpected(error("Spot separation exceeds its output limit"));
+        std::size_t bytes=image.samples.size()*sizeof(double);
+        const auto add=[&](std::size_t amount) {
+            if (bytes>request.maximumBytes || amount>request.maximumBytes-bytes) return false;
+            bytes+=amount;return true;
+        };
+        if (image.alpha.size()>std::numeric_limits<std::size_t>::max()/sizeof(double) ||
+            !add(image.alpha.size()*sizeof(double)) ||
+            request.inks.size()>std::numeric_limits<std::size_t>::max()/sizeof(Ink) ||
+            !add(request.inks.size()*sizeof(Ink)))
+            return std::unexpected(error("Spot separation exceeds its output limit"));
+        for (const auto& ink:request.inks)
+            if (ink.curve.size()>std::numeric_limits<std::size_t>::max()/sizeof(InkCurvePoint) ||
+                !add(ink.name.size()) || !add(ink.curve.size()*sizeof(InkCurvePoint)))
+                return std::unexpected(error("Spot ink definitions exceed the output limit"));
+        ColorImage output{image.width,image.height,DocumentColorMode::Multichannel,image.channels,{},{},{},{}};
+        output.samples.resize(image.samples.size());
+        const bool complementary=image.mode!=DocumentColorMode::Cmyk;
+        std::transform(image.samples.begin(),image.samples.end(),output.samples.begin(),
+            [complementary](double value) {return complementary ? 1.-value : value;});
+        output.alpha=image.alpha;output.inks.assign(request.inks.begin(),request.inks.end());
+        return output;
+    } catch (const std::bad_alloc&) {return std::unexpected(error("Insufficient memory for spot separation"));}
+}
+
 ColorResult<ColorImage> SoftProofTransform::execute(const ProofRequest& request) const { return proofImage(request, false, 0); }
 ColorResult<std::vector<std::uint8_t>> GamutWarningMaskGenerator::execute(const ProofRequest& request) const {
     // Little CMS's sampled 3-D gamut LUT can mark neutral colors outside the

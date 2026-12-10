@@ -43,6 +43,14 @@ class IccProfileParser:
         return ColorProfileDescriptor(**_native.execute("parse", profile))
 
 
+class BuiltinColorProfileFactory:
+    """Construct an explicit sRGB, linear sRGB, D50 Lab or gamma-gray ICC profile."""
+
+    def execute(self, request):
+        """Return owned ICC bytes under the caller's identity and byte limit."""
+        return _native.execute("builtin_profile", request)
+
+
 class ColorProfileCatalog:
     """Transform a caller-owned catalog value; the caller persists the result."""
 
@@ -73,6 +81,49 @@ class DocumentColorModeConverter:
     def execute(self, request):
         """Convert a document's samples and return a new document."""
         return _native.execute("convert", request)
+
+
+class ProcessToSpotChannels:
+    """Convert explicit Gray, RGB or CMYK process samples to named spot inks."""
+
+    def execute(self, request):
+        """Return independent samples and preserve the input alpha and precision."""
+        return _native.execute("process_to_spot", request)
+
+
+class IccExtendedColorTransform:
+    """Transform finite HDR Gray/RGB through explicit non-LUT profiles."""
+
+    def execute(self, request):
+        """Return extended samples without implicit display clipping."""
+        options=dict(request)
+        options["extended_range"]=True
+        return _native.execute("transform", options)
+
+
+class NativeColorSampleCodec:
+    """Encode or decode bounded 8/16-bit or floating-point native channels."""
+
+    def execute(self, request):
+        """Transform caller-owned sample data without implicit profile access."""
+        return _native.execute("native_samples", request)
+
+
+def convert_native_layers(request):
+    """Convert independent native raster assets with explicit ICC profiles.
+
+    All assets are returned together; a failure leaves the caller's data
+    untouched. Layer identifiers and alpha presence survive the conversion.
+    """
+    return _native.execute("convert_native_layers", request)
+
+
+class ColorVisionTransform:
+    """Apply a caller-supplied linear-light sRGB color-vision matrix."""
+
+    def execute(self, request):
+        """Return an independent RGB image and preserve its alpha channel."""
+        return _native.execute("color_vision", request)
 
 
 class SoftProofTransform:

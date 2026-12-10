@@ -13,6 +13,20 @@ def srgb_profile():
 
 
 class ColorManagementTests(unittest.TestCase):
+    def test_direct_spot_separation(self):
+        image = {"width": 1, "height": 1, "mode": "rgb", "channels": 3,
+                 "samples": [1.0, 0.5, 0.0], "alpha": [0.25]}
+        inks = [{"name": name, "lab": lab, "curve": [[0, 0], [1, 1]]}
+                for name, lab in (("Cyan", [55, -30, -40]),
+                                  ("Magenta", [60, 50, -10]), ("Yellow", [90, -5, 80]))]
+        result = cm.ProcessToSpotChannels().execute({"image": image, "inks": inks,
+                                                       "maximum_pixels": 1, "maximum_bytes": 4096})
+        self.assertEqual(result["samples"], [0.0, 0.5, 1.0])
+        self.assertEqual(result["alpha"], [0.25])
+        with self.assertRaises(ValueError):
+            cm.ProcessToSpotChannels().execute({"image": image, "inks": inks,
+                                                "maximum_pixels": 1, "maximum_bytes": 8})
+
     def test_native_roundtrip_catalog_assignment_and_proof(self):
         profile = srgb_profile()
         parsed = cm.IccProfileParser().execute(profile)
