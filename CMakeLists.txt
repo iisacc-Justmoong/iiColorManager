@@ -70,7 +70,7 @@ if(IICOLORMANAGER_BUILD_PYTHON)
     configure_file(src/iiColorManager.py "${CMAKE_CURRENT_BINARY_DIR}/python/iiColorManager.py" COPYONLY)
     if(WIN32 AND BUILD_SHARED_LIBS)
         add_custom_command(TARGET _iicolormanager POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            "$<TARGET_FILE:iiColorManager>" "$<TARGET_FILE_DIR:_iicolormanager>")
+            $<TARGET_RUNTIME_DLLS:_iicolormanager> "$<TARGET_FILE_DIR:_iicolormanager>" COMMAND_EXPAND_LISTS)
     endif()
     install(TARGETS _iicolormanager LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python
         RUNTIME DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python)
@@ -116,6 +116,10 @@ if(BUILD_TESTING)
             "PYTHONPATH=$<TARGET_FILE_DIR:_iicolormanager>" "PYTHONDONTWRITEBYTECODE=1"
             "IICOLORMANAGER_TEST_PROFILE_GENERATOR=$<TARGET_FILE:iiColorProfileFixture>"
             "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/ColorManagementPythonTest.py")
+        if(WIN32 AND BUILD_SHARED_LIBS)
+            add_test(NAME iiColorManager.python_runtime_dlls COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/PythonRuntimeWindows.py" "$<TARGET_FILE_DIR:_iicolormanager>")
+        endif()
     endif()
     add_executable(iiColorManagementTests tests/ColorManagementTest.cpp)
     target_link_libraries(iiColorManagementTests PRIVATE iiColorManager::iiColorManager LittleCMS2::LittleCMS2 Threads::Threads)

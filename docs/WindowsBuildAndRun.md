@@ -39,6 +39,8 @@ $prefix = (Join-Path $env:USERPROFILE '.local/SDK/iiColorManager').Replace('\', 
 
 `Enter-DevEnvironment.ps1`은 Qt MSVC kit, vcpkg, 설치된 SDK의 검색 경로와 UTF-8 설정을 준비한다. `CMAKE_PREFIX_PATH`의 디렉터리 존재만으로 의존성 검증을 대신하지 않는다. 선행 SDK의 실행 검사와 설치를 먼저 완료해야 한다.
 
+Little CMS의 CMake 구성 패키지가 있으면 이를 사용해 링크 라이브러리와 런타임 DLL을 함께 식별한다. Windows Python 확장 빌드는 알려진 런타임 DLL을 확장 모듈 옆에 복사해 Python의 DLL 검색으로 로드한다. 구성 패키지가 없는 플랫폼은 기존 헤더와 라이브러리 탐색을 사용한다.
+
 ## 구성과 빌드
 
 ```powershell

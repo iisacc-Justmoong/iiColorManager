@@ -1,4 +1,15 @@
-# Little CMS is discovered for the target platform rather than fetched at configure time.
+# Prefer a package target when available: Windows DLL packages expose both
+# the import library and the runtime DLL through their imported target.
+find_package(lcms2 CONFIG QUIET)
+if(TARGET lcms2::lcms2)
+    if(NOT TARGET LittleCMS2::LittleCMS2)
+        add_library(LittleCMS2::LittleCMS2 INTERFACE IMPORTED)
+        set_property(TARGET LittleCMS2::LittleCMS2 PROPERTY INTERFACE_LINK_LIBRARIES lcms2::lcms2)
+    endif()
+    set(LittleCMS2_FOUND TRUE)
+    return()
+endif()
+# Fall back to discovery for platforms without a Little CMS config package.
 find_path(LittleCMS2_INCLUDE_DIR NAMES lcms2.h)
 find_library(LittleCMS2_LIBRARY NAMES lcms2 liblcms2)
 include(FindPackageHandleStandardArgs)
