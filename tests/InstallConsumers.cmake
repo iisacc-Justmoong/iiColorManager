@@ -37,6 +37,10 @@ foreach(_kind values picker)
     run("${CMAKE_COMMAND}" --build "${_build}" --config "${BUILD_CONFIG}" --parallel 2)
     run("${CTEST_COMMAND}" --test-dir "${_build}" --build-config "${BUILD_CONFIG}" --output-on-failure)
     if(_kind STREQUAL "picker" AND PYTHON_ENABLED)
+        if(WIN32 AND SHARED_LIBRARY)
+            run("${PYTHON_EXECUTABLE}" "${SOURCE_ROOT}/tests/PythonRuntimeWindows.py"
+                "${_relocated}/${INSTALL_LIBDIR}/iiColorManager/python")
+        endif()
         run("${CMAKE_COMMAND}" -E env "PYTHONPATH=${_relocated}/${INSTALL_LIBDIR}/iiColorManager/python"
             "PYTHONDONTWRITEBYTECODE=1" "IICOLORMANAGER_TEST_PROFILE_GENERATOR=${PROFILE_GENERATOR}"
             "${PYTHON_EXECUTABLE}" "${SOURCE_ROOT}/tests/ColorManagementPythonTest.py")

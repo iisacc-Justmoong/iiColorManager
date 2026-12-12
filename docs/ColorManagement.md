@@ -104,3 +104,7 @@ Named Color 목록 조회는 별도의 계약이 필요하다.
 
 ICC 설명은 유니코드로 읽어 UTF-8로 반환한다. `en-US` 설명을 우선 요청하며,
 해당 항목이 없을 때의 선택은 Little CMS의 다국어 문자열 대체 규칙에 따른다.
+
+Windows의 Python 패키지는 색상 라이브러리와 그 Little CMS 런타임 DLL을 함께
+포함한다. 빌드 트리와 이동한 설치본을 시스템 경로만 남긴 별도 Python에서 로드해
+검사하며 Little CMS 라이선스도 Python 구성요소에 포함한다.

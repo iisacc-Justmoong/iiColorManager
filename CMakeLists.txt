@@ -70,12 +70,15 @@ if(IICOLORMANAGER_BUILD_PYTHON)
     configure_file(src/iiColorManager.py "${CMAKE_CURRENT_BINARY_DIR}/python/iiColorManager.py" COPYONLY)
     if(WIN32 AND BUILD_SHARED_LIBS)
         add_custom_command(TARGET _iicolormanager POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            $<TARGET_RUNTIME_DLLS:_iicolormanager> "$<TARGET_FILE_DIR:_iicolormanager>" COMMAND_EXPAND_LISTS)
+            $<TARGET_RUNTIME_DLLS:_iicolormanager> $<TARGET_RUNTIME_DLLS:iiColorManager>
+            "$<TARGET_FILE_DIR:_iicolormanager>" COMMAND_EXPAND_LISTS)
     endif()
     install(TARGETS _iicolormanager LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python
         RUNTIME DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python)
     if(WIN32 AND BUILD_SHARED_LIBS)
         install(FILES "$<TARGET_FILE:iiColorManager>" DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python)
+        install(FILES $<TARGET_RUNTIME_DLLS:iiColorManager> DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python)
+        install(FILES resources/licenses/LittleCMS-LICENSE DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/iiColorManager" COMPONENT Python)
     endif()
     install(FILES src/iiColorManager.py DESTINATION "${CMAKE_INSTALL_LIBDIR}/iiColorManager/python" COMPONENT Python)
 endif()
@@ -136,6 +139,7 @@ if(BUILD_TESTING)
         "-DBUILD_GENERATOR=${CMAKE_GENERATOR}" "-DINSTALL_LIBDIR=${CMAKE_INSTALL_LIBDIR}" "-DBUILD_CONFIG=$<CONFIG>"
         "-DCONSUMER_FLAGS=${CMAKE_CXX_FLAGS}" "-DDEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET}"
         "-DPYTHON_ENABLED=${IICOLORMANAGER_BUILD_PYTHON}" "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
+        "-DSHARED_LIBRARY=${BUILD_SHARED_LIBS}"
         "-DPROFILE_GENERATOR=${_profile_generator}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/InstallConsumers.cmake")
     set_tests_properties(iiColorManager.installed_consumers PROPERTIES TIMEOUT 600)
